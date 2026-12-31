@@ -72,13 +72,23 @@ G={'ar':('من شغلنا في المحل',['آيفون 13 برو: تغيير ض
 'ms':('Kerja sebenar di kedai kami',['iPhone 13 Pro: penutup belakang dan bateri','Samsung S22 Ultra: tukar skrin','iPhone 13 Pro Max: pasang penutup belakang','Honor X7b: tukar skrin'])}
 SHOW_SHOP=True
 def SHOP(t): return f'<img src="shop.jpg" alt="{e(t["shopalt"])}" loading="lazy">' if SHOW_SHOP else ''
-BR='<a class="brand" href="index.html"><img src="mark.png" alt="لوجو المهندس Al Mohandes" width="340" height="301"><span>المهندس<small>Al Mohandes</small></span></a>'
+BR='<a class="brand" href="index.html"><img src="icon.png" alt="لوجو المهندس Al Mohandes" width="192" height="192"><span>المهندس<small>Al Mohandes</small></span></a>'
 AB={'ar':('محمد مصطفى، في الصيانة من 2008','من 2008 وأنا بصلح موبايلات. الجهاز بيتفحص الأول، وبقولك العطل إيه قبل ما نغير أي حاجة. الشغل بيتعمل هنا في المحل، والبوردة تحت الميكروسكوب.','كلم محمد على واتساب'),
 'en':('Mohamed Mostafa, repairing since 2008','I have been repairing phones since 2008. I check the device first and tell you the fault before changing any part. The work is done here in the shop, and boards go under the microscope.','Message Mohamed on WhatsApp'),
 'ru':('Мохамед Мостафа, в ремонте с 2008 года','Я ремонтирую телефоны с 2008 года. Сначала проверяю устройство и говорю, в чём неисправность, и только потом меняю деталь. Работаю здесь, в магазине, платы ремонтирую под микроскопом.','Написать Мохамеду в WhatsApp'),
 'ms':('Mohamed Mostafa, membaiki sejak 2008','Saya membaiki telefon sejak 2008. Peranti diperiksa dahulu dan saya beritahu kerosakannya sebelum menukar apa-apa. Kerja dibuat di kedai ini, dan papan litar di bawah mikroskop.','Mesej Mohamed di WhatsApp')}
 GI=['work-13pro.jpg','work-s22.jpg','work-13promax.jpg','work-x7b.jpg']
 SP={0:'screen.html',1:'battery.html',2:'board.html'}
+IC=['<svg viewBox="0 0 24 24" aria-hidden="true">'+x+'</svg>' for x in [
+'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M12 6l-2 4 4 2-2 5"/>',
+'<rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 10.5v3M6 10.5v3"/>',
+'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M10 10h4v4h-4zM9 2.5V6M15 2.5V6M9 18v3.5M15 18v3.5M2.5 9H6M2.5 15H6M18 9h3.5M18 15h3.5"/>',
+'<path d="M9 2.5V7M15 2.5V7M6.5 7h11v3.5a5.5 5.5 0 0 1-11 0zM12 16v5.5"/>',
+'<rect x="6" y="2" width="12" height="20" rx="3"/><rect x="8.5" y="4.5" width="5" height="5" rx="1.5"/>',
+'<path d="M4 7.5h3L8.7 5h6.6L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v8.5A1.5 1.5 0 0 1 20 19H4a1.5 1.5 0 0 1-1.5-1.5V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13" r="3.5"/>',
+'<rect x="3.5" y="2.5" width="17" height="19" rx="2.5"/><path d="M10.5 18.5h3"/>',
+'<path d="M20 12a8 8 0 1 1-2.4-5.7M20 3.5v4h-4"/>',
+'<path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6.5" rx="1.5"/><rect x="17" y="14" width="4" height="6.5" rx="1.5"/>']]
 CSS=open('style.css').read();JS=open('app.js').read()
 for k,t in T.items():
     t['msg']=t['msg'] or T['en']['msg']
@@ -95,21 +105,22 @@ for k,t in T.items():
     H=f'''<!DOCTYPE html>
 <html lang="{k}" dir="{t['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t['title'])}</title>
-<meta name="claude:search" content="Website of Al Mohandes (المهندس), a phone repair shop in Nasr City, Cairo. Lists repairs, first-aid tips, common questions, hours, address and contacts, with a helper that writes a WhatsApp message. Petrol and mint, in Arabic, English, Russian and Malay.">
+<meta name="claude:search" content="Website of Al Mohandes (المهندس), a phone repair shop in Nasr City, Cairo. Lists repairs, first-aid tips, common questions, hours, address and contacts, with a helper that writes a WhatsApp message. White with blue buttons, in Arabic, English, Russian and Malay.">
 <meta name="description" content="{e(t['desc'])}"><link rel="canonical" href="{B+t['path']}">{alt}
-<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{B}share.jpg"><meta property="og:url" content="{B+t['path']}"><meta name="theme-color" content="#0d0d0f">
-<link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Rubik:wght@400;600;800&display=swap">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{B}share.jpg"><meta property="og:url" content="{B+t['path']}"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body>
-<header>{BR}<nav>{nav}</nav></header>
-<main><section class="hero"><img src="repair.jpg" alt="{e(t['alt'])}" width="1200" height="1233"><div><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p><div class="cta"><a class="btn" href="{W}">{e(t['wa'])} <b dir="ltr">01116437366</b></a><a class="btn alt" href="tel:+201099188477">{e(t['call'])} <b dir="ltr">01099188477</b></a></div></div></section>
+<div class="top"><header>{BR}<nav>{nav}</nav><a class="btn" href="{W}">{e(t['lw'])}</a></header></div>
+<main><section class="hero"><div class="in"><div><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p><div class="cta"><a class="btn" href="{W}">{e(t['wa'])} <b dir="ltr">01116437366</b></a><a class="btn alt" href="tel:+201099188477">{e(t['call'])} <b dir="ltr">01099188477</b></a></div></div><img src="repair.jpg" alt="{e(t['alt'])}" width="1290" height="1326"></div></section>
 <section class="ask"><div class="in"><h2>{e(t['ask'])}</h2><p>{e(t['askp'])}</p><h3>{e(t['dev'])}</h3><div class="chips">{chips('d',D,sd)}</div><h3>{e(t['prob'])}</h3><div class="chips">{chips('p',P,sp)}</div><div class="msg"><p id="msg" data-t="{e(t['msg'])}" dir="{'rtl' if k=='ar' else 'ltr'}" aria-live="polite">{e(first)}</p><a class="btn dark" id="go" href="{W}?text={u.quote(first)}">{e(t['send'])}</a></div></div></section>
-<section class="in"><h2>{e(t['sh'])}</h2><ul class="sv">{''.join(f'<li><h3>'+(f'<a href="{SP[i]}">{e(a)}</a>' if k=='ar' and i in SP else e(a))+f'</h3><p>{e(b)}</p></li>' for i,(a,b) in enumerate(t['sv']))}</ul></section>
+<section class="in"><h2>{e(t['sh'])}</h2><ul class="sv">{''.join(f'<li>{IC[i]}<h3>'+(f'<a href="{SP[i]}">{e(a)}</a>' if k=='ar' and i in SP else e(a))+f'</h3><p>{e(b)}</p></li>' for i,(a,b) in enumerate(t['sv']))}</ul></section>
 <section class="in work"><h2>{e(G[k][0])}</h2><div class="gal">{''.join(f'<figure><img src="{i}" alt="{e(c)}" width="600" height="800" loading="lazy"><figcaption>{e(c)}</figcaption></figure>' for i,c in zip(GI,G[k][1]))}</div></section>
-<section class="about"><div class="in"><img src="badge.jpg" alt="لوجو المهندس Al Mohandes" width="720" height="720" loading="lazy"><div><h2>{e(AB[k][0])}</h2><p>{e(AB[k][1])}</p><a class="btn dark" href="{W}">{e(AB[k][2])}</a></div></div></section>
+<section class="about"><div class="in"><img src="logo.jpg" alt="لوجو المهندس Al Mohandes" width="720" height="584" loading="lazy"><div><h2>{e(AB[k][0])}</h2><p>{e(AB[k][1])}</p><a class="btn dark" href="{W}">{e(AB[k][2])}</a></div></div></section>
 <section class="tips"><div class="in"><h2>{e(t['th'])}</h2><div class="g3">{''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in t['tips'])}</div></div></section>
 <section class="in visit{"" if SHOW_SHOP else " solo"}">{SHOP(t)}<div><h2>{e(t['vh'])}</h2><address>{'<br>'.join(e(x) for x in t['addr'])}</address><p>{e(t['vp'])}</p><dl>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in t['hrs'])}</dl><a class="btn" href="{MAP}">{e(t['dirb'])}</a></div></section>
-<section class="in"><h2>{e(t['fh'])}</h2><div class="faq">{''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in t['faq'])}</div></section></main>
+<section class="qa"><div class="in"><h2>{e(t['fh'])}</h2><div class="faq">{''.join(f'<details{" open" if i==0 else ""}><summary>{e(a)}</summary><p>{e(b)}</p></details>' for i,(a,b) in enumerate(t['faq']))}</div></div></section></main>
 <footer><div class="in"><p class="big"><a href="tel:+201099188477">{e(t['lc'])} <b dir="ltr">01099188477</b></a><a href="{W}">{e(t['lw'])} <b dir="ltr">01116437366</b></a></p><p>المهندس Al Mohandes · {e(t['fol'])}: <a href="https://www.facebook.com/1031729796974112">Facebook</a> · <a href="https://www.instagram.com/al_mohandes.repair/">Instagram</a></p></div></footer>
+<div class="bar"><a class="btn" href="{W}">{e(t['lw'])}</a><a class="btn alt" href="tel:+201099188477">{e(t['call'])}</a></div>
 <script>{JS}</script></body></html>'''
     open('dist/'+t['f'],'w').write(H)
 P={
@@ -134,13 +145,13 @@ for f,(h,ds,img,al,ld_,bl,fq) in P.items():
     open('dist/'+f,'w').write(f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(h)} | المهندس Al Mohandes</title><meta name="description" content="{e(ds)} ت 01099188477"><link rel="canonical" href="{B+f}">
-<meta property="og:type" content="website"><meta property="og:title" content="{e(h)} | المهندس"><meta property="og:description" content="{e(ds)}"><meta property="og:image" content="{B}{img}"><meta property="og:url" content="{B+f}"><meta name="theme-color" content="#0d0d0f">
-<link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(h)} | المهندس"><meta property="og:description" content="{e(ds)}"><meta property="og:image" content="{B}{img}"><meta property="og:url" content="{B+f}"><meta name="theme-color" content="#ffffff">
+<link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body>
-<header>{BR}<nav><a href="index.html">الرئيسية</a>{others}</nav></header>
-<main><section class="hero"><img src="{img}" alt="{e(al)}"><div><h1>{e(h)}</h1><p>{e(ld_)}</p><div class="cta"><a class="btn" href="https://wa.me/201116437366?text={msg}">ابعت الموديل على واتساب</a><a class="btn alt" href="tel:+201099188477">اتصل <b dir="ltr">01099188477</b></a></div></div></section>
+<div class="top"><header>{BR}<nav><a href="index.html">الرئيسية</a>{others}</nav></header></div>
+<main><section class="hero"><div class="in"><div><h1>{e(h)}</h1><p>{e(ld_)}</p><div class="cta"><a class="btn" href="https://wa.me/201116437366?text={msg}">ابعت الموديل على واتساب</a><a class="btn alt" href="tel:+201099188477">اتصل <b dir="ltr">01099188477</b></a></div></div><img src="{img}" alt="{e(al)}"></div></section>
 <section class="tips"><div class="in g2">{''.join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in b)}</ul></div>' for a,b in bl)}</div></section>
-<section class="in"><h2>أسئلة بتتسأل كتير</h2><div class="faq">{''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in fq)}</div></section></main>
-<footer><div class="in"><p class="big"><a href="tel:+201099188477">مكالمات <b dir="ltr">01099188477</b></a><a href="https://wa.me/201116437366">واتساب <b dir="ltr">01116437366</b></a></p><p>{e('، '.join(t['addr']))}. <a href="{MAP}">افتح الخريطة</a></p></div></footer></body></html>''')
+<section class="qa"><div class="in"><h2>أسئلة بتتسأل كتير</h2><div class="faq">{''.join(f'<details open><summary>{e(a)}</summary><p>{e(b)}</p></details>' for a,b in fq)}</div></div></section></main>
+<footer><div class="in"><p class="big"><a href="tel:+201099188477">مكالمات <b dir="ltr">01099188477</b></a><a href="https://wa.me/201116437366">واتساب <b dir="ltr">01116437366</b></a></p><p>{e('، '.join(t['addr']))}. <a href="{MAP}">افتح الخريطة</a></p></div></footer><div class="bar"><a class="btn" href="https://wa.me/201116437366?text={msg}">واتساب</a><a class="btn alt" href="tel:+201099188477">اتصل</a></div></body></html>''')
 open('dist/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+B+'sitemap.xml\n')
 open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B+v["path"]}</loc><lastmod>2026-12-31</lastmod></url>' for v in [*T.values(),*[dict(path=x) for x in P]])+'</urlset>')
