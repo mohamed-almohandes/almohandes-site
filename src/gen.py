@@ -105,9 +105,9 @@ for k,t in T.items():
     H=f'''<!DOCTYPE html>
 <html lang="{k}" dir="{t['dir']}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(t['title'])}</title>
-<meta name="claude:search" content="Website of Al Mohandes (المهندس), a phone repair shop in Nasr City, Cairo. Lists repairs, first-aid tips, common questions, hours, address and contacts, with a helper that writes a WhatsApp message. White with blue buttons, in Arabic, English, Russian and Malay.">
+<meta name="claude:search" content="Website of Al Mohandes (المهندس), a phone repair shop in Nasr City, Cairo. Lists repairs, first-aid tips, common questions, hours, address and contacts, with a helper that writes a WhatsApp message. Charcoal, white and soft orange, in Arabic, English, Russian and Malay.">
 <meta name="description" content="{e(t['desc'])}"><link rel="canonical" href="{B+t['path']}">{alt}
-<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{B}share.jpg"><meta property="og:url" content="{B+t['path']}"><meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{B}share.jpg"><meta property="og:url" content="{B+t['path']}"><meta name="theme-color" content="#151417">
 <link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body>
 <div class="top"><header>{BR}<nav>{nav}</nav><a class="btn" href="{W}">{e(t['lw'])}</a></header></div>
@@ -145,7 +145,7 @@ for f,(h,ds,img,al,ld_,bl,fq) in P.items():
     open('dist/'+f,'w').write(f'''<!DOCTYPE html>
 <html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{e(h)} | المهندس Al Mohandes</title><meta name="description" content="{e(ds)} ت 01099188477"><link rel="canonical" href="{B+f}">
-<meta property="og:type" content="website"><meta property="og:title" content="{e(h)} | المهندس"><meta property="og:description" content="{e(ds)}"><meta property="og:image" content="{B}{img}"><meta property="og:url" content="{B+f}"><meta name="theme-color" content="#ffffff">
+<meta property="og:type" content="website"><meta property="og:title" content="{e(h)} | المهندس"><meta property="og:description" content="{e(ds)}"><meta property="og:image" content="{B}{img}"><meta property="og:url" content="{B+f}"><meta name="theme-color" content="#151417">
 <link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body>
 <div class="top"><header>{BR}<nav><a href="index.html">الرئيسية</a>{others}</nav></header></div>
