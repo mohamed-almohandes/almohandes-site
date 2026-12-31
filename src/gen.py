@@ -2,12 +2,11 @@ import json,html,urllib.parse as u,numpy as np
 from PIL import Image,ImageOps
 B='https://almohandesautomation.tech/';MAP='https://maps.app.goo.gl/CLeG4JR8ZZm9oE6KA'
 # images
-im=Image.open('/home/claude/out/almohandes-photo-clean.png').convert('RGB');im.thumbnail((1200,1240));im.save('dist/repair.jpg',quality=80,optimize=True)
 s=ImageOps.exif_transpose(Image.open('/mnt/user-data/uploads/c3756ef2-image.jpg')).convert('RGB');s=s.crop((0,380,s.width,s.height-60));s.thumbnail((1000,1200));s.save('dist/shop.jpg',quality=78,optimize=True)
 src=Image.open('/mnt/user-data/uploads/67b012b0-image.png').convert('RGB').crop((0,664,1290,757));a=np.array(src).astype(float);al=np.clip((a[...,0]-a[...,2]-60)/90,0,1)
 xs=np.where((al>.5).any(0))[0];ys=np.where((al>.5).any(1))[0];al=al[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]
-L=np.zeros(al.shape+(4,),'uint8');L[...,:3]=(255,193,32);L[...,3]=(al*255).astype('uint8');lg=Image.fromarray(L);lg.save('dist/logo.png',optimize=True)
-c=Image.new('RGB',(1200,630),(13,13,15));p=Image.open('dist/repair.jpg').resize((613,630));c.paste(p,(0,0));w=500;c.paste(lg.resize((w,round(lg.height*w/lg.width))),(657,280),lg.resize((w,round(lg.height*w/lg.width))));c.save('dist/share.jpg',quality=82)
+L=np.zeros(al.shape+(4,),'uint8');L[...,:3]=(255,193,32);L[...,3]=(al*255).astype('uint8');lg=Image.fromarray(L);pass
+
 
 T={
 'ar':dict(f='index.html',path='',dir='rtl',name='عربي',
@@ -71,6 +70,11 @@ G={'ar':('من شغلنا في المحل',['آيفون 13 برو: تغيير ض
 'en':('Real repairs from our shop',['iPhone 13 Pro: back glass and battery','Samsung S22 Ultra: new screen','iPhone 13 Pro Max: back glass fitted','Honor X7b: new screen']),
 'ru':('Наши работы',['iPhone 13 Pro: задняя крышка и батарея','Samsung S22 Ultra: замена экрана','iPhone 13 Pro Max: установка крышки','Honor X7b: замена экрана']),
 'ms':('Kerja sebenar di kedai kami',['iPhone 13 Pro: penutup belakang dan bateri','Samsung S22 Ultra: tukar skrin','iPhone 13 Pro Max: pasang penutup belakang','Honor X7b: tukar skrin'])}
+BR='<a class="brand" href="index.html"><img src="mark.png" alt="لوجو المهندس Al Mohandes" width="340" height="301"><span>المهندس<small>Al Mohandes</small></span></a>'
+AB={'ar':('محمد مصطفى، في الصيانة من 2008','من 2008 وأنا بصلح موبايلات. الجهاز بيتفحص الأول، وبقولك العطل إيه قبل ما نغير أي حاجة. الشغل بيتعمل هنا في المحل، والبوردة تحت الميكروسكوب.','كلم محمد على واتساب'),
+'en':('Mohamed Mostafa, repairing since 2008','I have been repairing phones since 2008. I check the device first and tell you the fault before changing any part. The work is done here in the shop, and boards go under the microscope.','Message Mohamed on WhatsApp'),
+'ru':('Мохамед Мостафа, в ремонте с 2008 года','Я ремонтирую телефоны с 2008 года. Сначала проверяю устройство и говорю, в чём неисправность, и только потом меняю деталь. Работаю здесь, в магазине, платы ремонтирую под микроскопом.','Написать Мохамеду в WhatsApp'),
+'ms':('Mohamed Mostafa, membaiki sejak 2008','Saya membaiki telefon sejak 2008. Peranti diperiksa dahulu dan saya beritahu kerosakannya sebelum menukar apa-apa. Kerja dibuat di kedai ini, dan papan litar di bawah mikroskop.','Mesej Mohamed di WhatsApp')}
 GI=['work-13pro.jpg','work-s22.jpg','work-13promax.jpg','work-x7b.jpg']
 SP={0:'screen.html',1:'battery.html',2:'board.html',7:'laptop.html'}
 CSS=open('style.css').read();JS=open('app.js').read()
@@ -78,7 +82,7 @@ for k,t in T.items():
     t['msg']=t['msg'] or T['en']['msg']
     D=t['devs'];P=t['probs']
     sd,sp=(D,P) if k=='ar' else (T['en']['devs'],T['en']['probs'])
-    ld={"@context":"https://schema.org","@graph":[{"@type":["MobilePhoneStore","ComputerStore"],"@id":B+"#shop","name":"المهندس Al Mohandes","alternateName":["المهندس لصيانة الموبايل واللابتوب","Al Mohandes Mobile & Laptop Repair","محمد مصطفى المهندس"],"description":t['desc'],"url":B,"image":[B+"share.jpg",B+"shop.jpg"],"logo":B+"logo.png","telephone":"+201099188477","address":{"@type":"PostalAddress","streetAddress":"تكنولوجي مول، شارع مكرم عبيد، الدور الأول بعد الأرضي، محل 201" if k=='ar' else "Technology Mall, Makram Ebeid Street, shop 201","addressLocality":"مدينة نصر" if k=='ar' else "Nasr City","addressRegion":"القاهرة" if k=='ar' else "Cairo","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.0509,"longitude":31.3482},"hasMap":MAP,"areaServed":["Nasr City","Cairo"],"founder":{"@type":"Person","name":"محمد مصطفى"},"contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp","telephone":"+201116437366"},"sameAs":["https://www.facebook.com/1031729796974112","https://www.instagram.com/al_mohandes.repair/",MAP],
+    ld={"@context":"https://schema.org","@graph":[{"@type":["MobilePhoneStore","ComputerStore"],"@id":B+"#shop","name":"المهندس Al Mohandes","alternateName":["المهندس لصيانة الموبايل واللابتوب","Al Mohandes Mobile & Laptop Repair","محمد مصطفى المهندس"],"description":t['desc'],"url":B,"image":[B+"share.jpg",B+"shop.jpg"],"logo":B+"badge.jpg","telephone":"+201099188477","address":{"@type":"PostalAddress","streetAddress":"تكنولوجي مول، شارع مكرم عبيد، الدور الأول بعد الأرضي، محل 201" if k=='ar' else "Technology Mall, Makram Ebeid Street, shop 201","addressLocality":"مدينة نصر" if k=='ar' else "Nasr City","addressRegion":"القاهرة" if k=='ar' else "Cairo","addressCountry":"EG"},"geo":{"@type":"GeoCoordinates","latitude":30.0509,"longitude":31.3482},"hasMap":MAP,"areaServed":["Nasr City","Cairo"],"founder":{"@type":"Person","name":"محمد مصطفى","alternateName":"Mohamed Mostafa","jobTitle":"فني صيانة موبايل ولابتوب"},"contactPoint":{"@type":"ContactPoint","contactType":"WhatsApp","telephone":"+201116437366"},"sameAs":["https://www.facebook.com/1031729796974112","https://www.instagram.com/al_mohandes.repair/",MAP],
      "openingHoursSpecification":[{"@type":"OpeningHoursSpecification","dayOfWeek":["Saturday","Sunday","Monday","Tuesday","Wednesday","Thursday"],"opens":"12:00","closes":"23:00"},{"@type":"OpeningHoursSpecification","dayOfWeek":"Friday","opens":"14:00","closes":"23:00"}],
      "hasOfferCatalog":{"@type":"OfferCatalog","name":t['sh'],"itemListElement":[{"@type":"Offer","itemOffered":{"@type":"Service","name":a,"description":b}} for a,b in t['sv'][:9]]}},
      {"@type":"FAQPage","inLanguage":k,"mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":r}} for q,r in t['faq']]}]}
@@ -94,11 +98,12 @@ for k,t in T.items():
 <meta property="og:type" content="website"><meta property="og:title" content="{e(t['title'])}"><meta property="og:description" content="{e(t['desc'])}"><meta property="og:image" content="{B}share.jpg"><meta property="og:url" content="{B+t['path']}"><meta name="theme-color" content="#0d0d0f">
 <link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&family=Rubik:wght@400;600;800&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script></head><body>
-<header><img src="logo.png" alt="المهندس Al Mohandes" width="{lg.width}" height="{lg.height}"><nav>{nav}</nav></header>
+<header>{BR}<nav>{nav}</nav></header>
 <main><section class="hero"><img src="repair.jpg" alt="{e(t['alt'])}" width="1200" height="1233"><div><h1>{e(t['h1'])}</h1><p>{e(t['lead'])}</p><div class="cta"><a class="btn" href="{W}">{e(t['wa'])} <b dir="ltr">01116437366</b></a><a class="btn alt" href="tel:+201099188477">{e(t['call'])} <b dir="ltr">01099188477</b></a></div></div></section>
 <section class="ask"><div class="in"><h2>{e(t['ask'])}</h2><p>{e(t['askp'])}</p><h3>{e(t['dev'])}</h3><div class="chips">{chips('d',D,sd)}</div><h3>{e(t['prob'])}</h3><div class="chips">{chips('p',P,sp)}</div><div class="msg"><p id="msg" data-t="{e(t['msg'])}" dir="{'rtl' if k=='ar' else 'ltr'}" aria-live="polite">{e(first)}</p><a class="btn dark" id="go" href="{W}?text={u.quote(first)}">{e(t['send'])}</a></div></div></section>
 <section class="in"><h2>{e(t['sh'])}</h2><ul class="sv">{''.join(f'<li><h3>'+(f'<a href="{SP[i]}">{e(a)}</a>' if k=='ar' and i in SP else e(a))+f'</h3><p>{e(b)}</p></li>' for i,(a,b) in enumerate(t['sv']))}</ul></section>
 <section class="in work"><h2>{e(G[k][0])}</h2><div class="gal">{''.join(f'<figure><img src="{i}" alt="{e(c)}" width="600" height="800" loading="lazy"><figcaption>{e(c)}</figcaption></figure>' for i,c in zip(GI,G[k][1]))}</div></section>
+<section class="about"><div class="in"><img src="badge.jpg" alt="لوجو المهندس Al Mohandes mobile & laptop services" width="720" height="720" loading="lazy"><div><h2>{e(AB[k][0])}</h2><p>{e(AB[k][1])}</p><a class="btn dark" href="{W}">{e(AB[k][2])}</a></div></div></section>
 <section class="tips"><div class="in"><h2>{e(t['th'])}</h2><div class="g3">{''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in t['tips'])}</div></div></section>
 <section class="in visit"><img src="shop.jpg" alt="{e(t['shopalt'])}" loading="lazy"><div><h2>{e(t['vh'])}</h2><address>{'<br>'.join(e(x) for x in t['addr'])}</address><p>{e(t['vp'])}</p><dl>{''.join(f'<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>' for a,b in t['hrs'])}</dl><a class="btn" href="{MAP}">{e(t['dirb'])}</a></div></section>
 <section class="in"><h2>{e(t['fh'])}</h2><div class="faq">{''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in t['faq'])}</div></section></main>
@@ -133,11 +138,10 @@ for f,(h,ds,img,al,ld_,bl,fq) in P.items():
 <meta property="og:type" content="website"><meta property="og:title" content="{e(h)} | المهندس"><meta property="og:description" content="{e(ds)}"><meta property="og:image" content="{B}{img}"><meta property="og:url" content="{B+f}"><meta name="theme-color" content="#0d0d0f">
 <link rel="icon" href="icon.png"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800&display=swap">
 <style>{CSS}</style><script type="application/ld+json">{json.dumps(J,ensure_ascii=False)}</script></head><body>
-<header><a href="index.html"><img src="logo.png" alt="المهندس Al Mohandes، الصفحة الرئيسية" width="{lg.width}" height="{lg.height}"></a><nav><a href="index.html">الرئيسية</a>{others}</nav></header>
+<header>{BR}<nav><a href="index.html">الرئيسية</a>{others}</nav></header>
 <main><section class="hero"><img src="{img}" alt="{e(al)}"><div><h1>{e(h)}</h1><p>{e(ld_)}</p><div class="cta"><a class="btn" href="https://wa.me/201116437366?text={msg}">ابعت الموديل على واتساب</a><a class="btn alt" href="tel:+201099188477">اتصل <b dir="ltr">01099188477</b></a></div></div></section>
 <section class="tips"><div class="in g2">{''.join(f'<div><h2>{e(a)}</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in b)}</ul></div>' for a,b in bl)}</div></section>
 <section class="in"><h2>أسئلة بتتسأل كتير</h2><div class="faq">{''.join(f'<div><h3>{e(a)}</h3><p>{e(b)}</p></div>' for a,b in fq)}</div></section></main>
 <footer><div class="in"><p class="big"><a href="tel:+201099188477">مكالمات <b dir="ltr">01099188477</b></a><a href="https://wa.me/201116437366">واتساب <b dir="ltr">01116437366</b></a></p><p>{e('، '.join(t['addr']))}. <a href="{MAP}">افتح الخريطة</a></p></div></footer></body></html>''')
-ic=Image.new('RGB',(192,192),(13,13,15));q=lg.resize((172,round(lg.height*172/lg.width)));ic.paste(q,(10,90),q);ic.save('dist/icon.png')
 open('dist/robots.txt','w').write('User-agent: *\nAllow: /\nSitemap: '+B+'sitemap.xml\n')
 open('dist/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+''.join(f'<url><loc>{B+v["path"]}</loc><lastmod>2026-12-31</lastmod></url>' for v in [*T.values(),*[dict(path=x) for x in P]])+'</urlset>')
